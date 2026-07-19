@@ -6,6 +6,7 @@ import com.ecom.app.dto.OrderResponse;
 import com.ecom.app.model.*;
 import com.ecom.app.repository.OrderRepository;
 import com.ecom.app.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +26,7 @@ public class OrderService {
     @Autowired
     private CartService cartService;
 
-
+    @Transactional
     public Optional<OrderResponse> createOrder(String userId) {
         //validate for cartItems
 

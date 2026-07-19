@@ -8,6 +8,7 @@ import com.ecom.app.model.User;
 import com.ecom.app.repository.CartRepository;
 import com.ecom.app.repository.ProductRepository;
 import com.ecom.app.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -93,6 +94,7 @@ public class CartService {
 
     }
 
+    @Transactional
     public void clearCart(String userId) {
         userRepository.findById(Long.valueOf(userId)).ifPresent(
                 cartRepository::deleteByUser
